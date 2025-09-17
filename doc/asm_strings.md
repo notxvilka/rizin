@@ -4,16 +4,16 @@
 
 There are two ways we colorize our asm strings.
 
-1. The generic method. For straight forward `<mnemonic> <op> <op>` syntax.
-2. The custom method. Which allows for way more complicated assembly syntax. 
+1. The generic method. For straightforward `<mnemonic> <op> <op>` syntax.
+2. The custom method. which allows for much more complicated assembly syntax.
 
 In both methods we start by assigning tokens to sub-strings of the asm string.
 
 ### Tokenizing
 
-A token itself simply is a reference a sub-string.
-So it contains an offset into the asm string where a sub-string starts.
-And the length of the sub-string in bytes as well as the token type.
+A token is simply a reference to a sub-string. It contains an offset into
+the asm string where a sub-string starts, and the length of the sub-string in
+bytes, as well as the token type.
 
 ```c
 typedef struct {
@@ -57,7 +57,7 @@ This asm string would be split into 7 tokens:
 | `, `       | 10    | 2      | separator |
 | `0x10`     | 12    | 4      | number    |
 
-A vector of those tokens now describes the whole asm string.
+A vector of these tokens now describes the entire asm string.
 
 ```c
 typedef struct {
@@ -67,33 +67,34 @@ typedef struct {
 } RzAsmTokenString;
 ```
 
-Note the `op_type` member. It should get a `RzAnalysisOpType` assigned to it.
-Depending on this type, the coloring of the mnemonic will differ.
+Note the `op_type` member. It should have a `RzAnalysisOpType` assigned to
+it. Depending on this type, the coloring of the mnemonic will differ.
 
 ### Coloring
 
-Coloring the token vector becomes very straight forward.
+Coloring the token vector becomes very straightforward.
 We simply append each token to each other and insert the color escape sequences before and after each sub-string.
 
 ### General tokenize method
 
-The general method assumes that the asm string is roughly of the following form:
+The general method assumes that the asm string has roughly the following form:
 
 ```
 <mnemonic><separator><operand><separator><operand>...
 ```
 
-This is the standard parsing pattern. It will be applied if no custom patterns are implemented by the asm module.
-For parsing details refer to the documentation in the code (see: `tokenize_asm_generic()`).
+This is the standard parsing pattern. It will be applied if no custom patterns are implemented by the `asm` module.
+For parsing details, refer to the documentation in the code (see `tokenize_asm_generic()`).
 
 ### Custom tokenizing of an asm string.
 
-Custom tokenizing of asm strings can be done for complicated or obscure asm strings.
+Custom tokenizing of assembly strings can be done for complicated or obscure
+assembly strings.
 
-To implement this for an asm module you need to:
+To implement this for an `asm` module, you need to:
 
 1. Define regex patterns for each token type.
-2. Parse the asm string in the `disassemble()` function of the asm module.
+2. Parse the assembly string in the `disassemble()` function of the `asm` module.
 
 **Implementation**
 
@@ -127,15 +128,17 @@ static RZ_OWN RzPVector /*<RzAsmTokenPattern *>*/ *get_token_patterns() {
 
 Now we can add the regex patterns for each token type and append them to the vector.
 
-The mnemonics of the `bf` assembly are: `while`, `inc`, `dec`, `trap`, `nop`, `invalid`
-and `loop`. We treat `ptr` as a register for simplicity.
-We also have the separator ` ` and the operation `[]` (reference the value at `ptr`).
+The mnemonics of the `bf` assembly are `while`, `inc`, `dec`, `trap`,
+`nop`, `invalid`, and `loop`. We treat `ptr` as a register for simplicity.
+We also have the separator ` ` and the operation `[]` (which references the
+value at `ptr`).
 
 Now we add the regex patterns.
 
-Note, the first patterns in the vector are matched first as well.
-They have a higher priority. With the correct ordering, you can prevent conflicts between patterns.
-You can also add multiple patterns of the same type. Each of which is further up or down in priority.
+Note that the first patterns in the vector are also matched first. They have
+a higher priority. With the correct ordering, you can prevent conflicts between
+patterns. You can also add multiple patterns of the same type, each with a
+higher or lower priority.
 
 ```c
 static RZ_OWN RzPVector /*<RzAsmTokenPattern *>*/ *get_token_patterns() {
@@ -178,9 +181,9 @@ static RZ_OWN RzPVector /*<RzAsmTokenPattern *>*/ *get_token_patterns() {
 }
 ```
 
-Now we can parse every disassembled asm string into tokens by passing it to `rz_asm_tokenize_asm_regex()`.
-The result should be assigned to `RzAsm.asm_toks`.
-In our example we do it in `disassemble()`.
+Now we can parse every disassembled assembly string into tokens by passing it
+to `rz_asm_tokenize_asm_regex()`. The result should be assigned to
+`RzAsm.asm_toks`. In our example, we do it in `disassemble()`.
 
 ```c
 	// ...
@@ -202,21 +205,24 @@ In our example we do it in `disassemble()`.
 	// ...
 }
 ```
-If `RzAsm.asm_toks` is not `NULL` the tokens will be used to colorize the asm string.
+If `RzAsm.asm_toks` is not `NULL`, the tokens will be used to colorize the
+assembly string.
 
 The color of the mnemonic token is defined by the operation type.
 So ensure that `RzAsmTokenString.op_type` is set correctly.
 
 ### What for?
 
-For simple syntax the custom method might seem overengineered.
+For simple syntax, the custom method might seem over-engineered.
 
-But defining properly which part of an asm string means what, has additional advantages.
+But properly defining which part of an assembly string means what has
+additional advantages.
 
 - Numbers can be extracted from the string and used later.
-- If some syntax needs to be manipulated, it is way easier to do this.
-  Selecting the token with the right type and change it. No raw string operations anymore.
-- For complex syntax it will produce beautiful results.
+- If some syntax needs to be manipulated, it is much easier to do this.
+  Select the token with the right type and change it. No more raw string
+  operations.
+- For complex syntax, it will produce beautiful results.
 
 Here is an example for the last point.
 
@@ -228,6 +234,6 @@ The custom method:
 
 ![hexagon-syntax-regex](img/hexagon-asm-syntax-regex.png)
 
-As you see, the custom method is way more beautiful.
+As you can see, the custom method is much more beautiful.
 
 Check out `asm_hexagon.c` for an example of the complex patterns used for it.

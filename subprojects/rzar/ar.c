@@ -60,7 +60,7 @@ static char *name_from_table(ut64 off, filetable *tbl) {
 		RZ_LOG_ERROR("ar: Malformed ar: name lookup out of bounds for header at offset 0x%" PFMT64x "\n", off);
 		return NULL;
 	}
-	// files are suppose to be line feed seperated but we also stop on invalid
+	// files are suppose to be line feed separated but we also stop on invalid
 	// chars, such as '/' or '\0'
 
 	char *buf = tbl->data;

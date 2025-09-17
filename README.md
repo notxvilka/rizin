@@ -2,24 +2,24 @@
 
 # Rizin
 
-Rizin is a reverse engineering framework, born as a fork of the radare2, with 
-a focus on usability, features and cleanliness.
+Rizin is a reverse engineering framework, born as a fork of radare2, with
+a focus on usability, features, and cleanliness.
 
 Rizin is portable and it can be used to analyze binaries, disassemble code,
 debug programs, as a forensic tool, as a scriptable command-line hexadecimal
 editor able to open disk files, and much more!
 
-To learn more on Rizin you may want to read the
+To learn more about Rizin you may want to read the
 [official Rizin book](https://book.rizin.re).
 
 # How to install
 
-Look at [install instructions](https://rizin.re/install/) on our web page.
+See the [install instructions](https://rizin.re/install/) on our web page.
 
 # How to build
 
-Use `meson` to compile and install Rizin. Please make sure to get an updated
-`meson` (e.g. get it with `pip install meson` if your system does not provide
+Use `meson` to compile and install Rizin. Please make sure you have an updated
+version of `meson` (e.g. get it with `pip install meson` if your system does not provide
 one that is at least version `0.55.0`).
 
 Clone this repository:
@@ -50,8 +50,8 @@ Please have a look at [BUILDING.md][] for more information about building Rizin.
 # Contributing
 
 We very much welcome any kind of contributions, from typos, to documentation, to
-refactoring, up to completely new features you may think of. Before
-contributing, we would like you to read the file [CONTRIBUTING.md][], so that we
+refactoring, up to completely new features. Before
+contributing, we would like you to read [CONTRIBUTING.md][], so that we
 can all be on the same page.
 
 ## Tests
@@ -92,21 +92,21 @@ Game Boy (Advance), Nintendo DS ROMs and Nintendo 3DS FIRMs.
 Apart from the main tool `rizin`, there are also other tools tailored for specific purposes and 
 useful for shell scripting or as separate standalone tools:
 
-- `rz-bin` - provides all kind of information about binary formats
-- `rz-asm` - a command-line assembler and disassemblers
-- `rz-diff` - a tool to compare two binaries as raw data or analyzed executables
-- `rz-hash` - allows to calculate different hashes or even encrypt data
-- `rz-gg` - a small "eggs" code generator useful for exploitation purposes
-- `rz-find` - binary analog of `find` tool, allowing to search patterns and bit masks
-- `rz-sign` - tool to create, convert and parse FLIRT signatures
+- `rz-bin` - provides all kinds of information about binary formats
+- `rz-asm` - a command-line assembler and disassembler
+- `rz-diff` - a tool for comparing two binaries as raw data or analyzed executables
+- `rz-hash` - allows calculating different hashes or even encrypting data
+- `rz-gg` - a small "egg" code generator useful for exploitation purposes
+- `rz-find` - binary analog of the `find` tool, allowing searches for patterns and bitmasks
+- `rz-sign` - a tool to create, convert, and parse FLIRT signatures
 - `rz-ax` - a calculator and number format converter
-- `rz-run` - a tool that allows to specify running environment and arguments for debugged file
+- `rz-run` - a tool that allows specifying the running environment and arguments for a debugged file
 
 ## Scripting
 
 We provide a way to interact with Rizin from Python, Haskell, OCaml,
 Ruby, Rust, and Go languages through [rzpipe](https://github.com/rizinorg/rz-pipe).
-Other languages although not currently supported could be easily added.
+Other languages, although not currently supported, could be easily added.
 
 # Community
 

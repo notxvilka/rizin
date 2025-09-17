@@ -1,13 +1,13 @@
 # Conditional breakpoints
-conditional breakpoints are implemented in the following way:
+Conditional breakpoints are implemented in the following way:
 
-- when a breakpoint is hit, the condition is run as a normal command
-- if the command returns a value different from zero, execution continue,
-- otherwise, execution is stopped at the breakpoint
+- When a breakpoint is hit, the condition is run as a normal command.
+- If the command returns a value different from zero, execution continues;
+- otherwise, execution is stopped at the breakpoint.
 
 # Examples of conditional breakpoints
 
-1. ignore breakpoint at address `0x4000ce` for five times:
+1. Ignore the breakpoint at address `0x4000ce` for five times:
 
        f times=5
        (dec_times,f times=`%vi times-1`,?= times)
@@ -15,7 +15,7 @@ conditional breakpoints are implemented in the following way:
        dbC .(dec_times) @ 0x4000ce
        dc
 
-2. execute until rax==0x31c0 at address `0x4000ce`
+2. Execute until `rax` == `0x31c0` at address `0x4000ce`:
 
        e cmd.hitinfo=0
        (break_rax,f reg_rax=`dr rax`,f test=`%vi reg_rax-0x31c0`,?= test)
@@ -23,7 +23,7 @@ conditional breakpoints are implemented in the following way:
        dbC .(break_rax) @ 0x4000ce
        dc
 
-3. perform a register tracing dump at address `0x4000ce`
+3. Perform a register tracing dump at address `0x4000ce`:
 
        e cmd.hitinfo=0
        (trace_rax,dr rax,?= 1)

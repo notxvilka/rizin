@@ -2,7 +2,7 @@
 .Dt RZ_ASM 1
 .Sh NAME
 .Nm rz-asm
-.Nd rizin assembler and disassembler tool
+.Nd Rizin assembler and disassembler tool
 .Sh SYNOPSIS
 .Nm rz-asm
 .Op Fl ABCdDeIEhjLpqrvxw
@@ -22,146 +22,146 @@
 .Sh DESCRIPTION
 This command is part of the Rizin project.
 .Pp
-This tool uses RzAsm to assemble and disassemble files or hexpair strings. It supports a large list of architectures which can be listed using the \-L flag.
+This tool uses RzAsm to assemble and disassemble files or hex-pair strings. It supports a large list of architectures, which can be listed using the `-L` flag.
 .Pp
 .Bl -tag -width Fl
 .It Fl a Ar arch
-Set architecture to assemble/disassemble (see -L)
+Set the architecture to assemble/disassemble (see `-L`).
 .It Fl A
-Show analysis information from given hexpairs
+Show analysis information from the given hex-pairs.
 .It Fl b Ar bits
-Set CPU register size (8, 16, 32, 64) (RZ_ASM_BITS)
+Set the CPU register size (8, 16, 32, or 64) (RZ_ASM_BITS).
 .It Fl B
-Binary input/output (-l is mandatory for binary input)
+Binary input/output (`-l` is mandatory for binary input).
 .It Fl c Ar CPU
-Select specific CPU (depends on the arch)
+Select a specific CPU (depends on the architecture).
 .It Fl C
-Output in C format
+Output in C format.
 .It Fl d, D
-Disassemble from hexpair bytes (-D show hexpairs)
+Disassemble from hex-pair bytes (`-D` shows hex-pairs).
 .It Fl e
-Use big endian instead of little endian
+Use big-endian instead of little-endian.
 .It Fl I
-Display lifted RzIL code (same input as in -d, IL is also validated)
+Display lifted RzIL code (same input as in `-d`; IL is also validated).
 .It Fl E
-Display ESIL expression (same input as in -d)
+Display the ESIL expression (same input as in `-d`).
 .It Fl f Ar file
-Read data from file
+Read data from a file.
 .It Fl F Ar in:out
-Specify input and/or output filters (att2intel, x86.pseudo, ...)
+Specify input and/or output filters (`att2intel`, `x86.pseudo`, etc.).
 .It Fl h, hh
-Show usage help message, hh for long
+Show the usage help message; `hh` for long.
 .It Fl i Ar len
-Ignore N bytes of the input buffer
+Ignore N bytes of the input buffer.
 .It Fl j
-Output in JSON format
+Output in JSON format.
 .It Fl k Ar kernel
-Select operating system (linux, windows, darwin, ..)
+Select the operating system (`linux`, `windows`, `darwin`, etc.).
 .It Fl l Ar len
-Input/Output length
+Input/output length.
 .It Fl L
-List asm plugins: (a=asm, d=disasm, A=analyze, e=ESIL, I=RzIL)
+List `asm` plugins (`a`=asm, `d`=disasm, `A`=analyze, `e`=ESIL, `I`=RzIL).
 .It Fl m Ar plugin
-List supported CPUs for the chosen plugin
+List the supported CPUs for the chosen plugin.
 .It Fl o, @ Ar addr
-Set start address for code (default 0)
+Set the start address for the code (default 0).
 .It Fl O Ar file
-Output file name (rz-asm -Bf a.asm -O a)
+Output file name (`rz-asm -Bf a.asm -O a`).
 .It Fl p
-Run SPP over input for assembly
+Run SPP over the input for assembly.
 .It Fl q
-Quiet mode
+Quiet mode.
 .It Fl r
-Output in rizin commands
+Output in Rizin commands.
 .It Fl s Ar syntax
-Select syntax (intel, att)
+Select the syntax (`intel`, `att`).
 .It Fl v
-Show version information
+Show version information.
 .It Fl x
-Use hex dwords instead of hex pairs when assembling
+Use hex dwords instead of hex-pairs when assembling.
 .It Fl w
-Describe opcode
+Describe the opcode.
 .El
 .Sh Directives
 .Pp
 .Bl -tag -width
 .It Ic .intel_syntax
-Use Intel syntax rather than AT&T
+Use Intel syntax rather than AT&T.
 .It Ic .att_syntax
-Use AT&T syntax rather than Intel
+Use AT&T syntax rather than Intel.
 .It Ic .align Ar number
-Set the code or data alignment
+Set the code or data alignment.
 .It Ic .arch Ar name
-Set the code architecture
+Set the code architecture.
 .It Ic .arm
-Set the ARM mode (as opposed to Thumb) for ARM architecture
+Set the ARM mode (as opposed to Thumb) for the ARM architecture.
 .It Ic .ascii Ar string
-Define the ASCII string
+Define an ASCII string.
 .It Ic .asciz Ar string
-Define the zero-ending ASCII string
+Define a zero-ending ASCII string.
 .It Ic .bits Ar number
-Define the code bitness
+Define the code bitness.
 .It Ic .big_endian
-Set the BE (big endian) byte order
+Set the BE (big-endian) byte order.
 .It Ic .cpu Ar name
-Set the CPU for the chosen architecture
+Set the CPU for the chosen architecture.
 .It Ic .data
-Mark the start of the data section
+Mark the start of the data section.
 .It Ic .endian Ar 1|0
-Set the endianness (the byte order) - 1 is BE, 0 is LE
+Set the endianness (the byte order) - 1 is BE, 0 is LE.
 .It Ic .equ Ar name Ar value
-Define the constant
+Define a constant.
 .It Ic .fill Ar repeat,size,value
-Fill the data with the repeating value pattern
+Fill the data with the repeating value pattern.
 .It Ic .hex Ar data
-Define the data in hexadecimal format
+Define the data in hexadecimal format.
 .It Ic .incbin Ar filename
-Include binary file
+Include a binary file.
 .It Ic .int16 Ar number
-Define 16-bit integer
+Define a 16-bit integer.
 .It Ic .int32 Ar number
-Define 32-bit integer
+Define a 32-bit integer.
 .It Ic .int64 Ar number
-Define 64-bit integer
+Define a 64-bit integer.
 .It Ic .kernel Ar name
-Set the kernel for syscalls
+Set the kernel for syscalls.
 .It Ic .little_endian
-Set the LE (little endian) byte order
+Set the LE (little-endian) byte order.
 .It Ic .org Ar value
-Set the value of the PC (Program Counter) register
+Set the value of the PC (Program Counter) register.
 .It Ic .os Ar name
-Set the operating system for syscalls
+Set the operating system for syscalls.
 .It Ic .short Ar number
-Define 16-bit integer
+Define a 16-bit integer.
 .It Ic .string Ar string
-Define the ASCII string
+Define an ASCII string.
 .It Ic .text
-Mark the start of the text section
+Mark the start of the text section.
 .It Ic .thumb
-Set the Thumb mode (as opposed to ARM) for ARM architecture
+Set the Thumb mode (as opposed to ARM) for the ARM architecture.
 .El
 .Sh ENVIRONMENT
 .Pp
-RZ_ARCH:      e asm.arch - architecture to assemble/disassemble (same as rz-asm -a)
+`RZ_ARCH`:      `e asm.arch` - Architecture to assemble/disassemble (same as `rz-asm -a`).
 .Pp
-RZ_ASM_ARCH:  architecture to assemble/disassemble (same as rz-asm -a)
+`RZ_ASM_ARCH`:  Architecture to assemble/disassemble (same as `rz-asm -a`).
 .Pp
-RZ_ASM_BITS:  cpu register size (8, 16, 32, 64) (same as rz-asm -b)
+`RZ_ASM_BITS`:  CPU register size (8, 16, 32, or 64) (same as `rz-asm -b`).
 .Pp
-RZ_BITS:      e asm.bits - cpu register size (8, 16, 32, 64) (same as rz-asm -b)
+`RZ_BITS`:      `e asm.bits` - CPU register size (8, 16, 32, or 64) (same as `rz-asm -b`).
 .Pp
-RZ_DEBUG:     if defined, show error messages and crash signal\n"
+`RZ_DEBUG`:     If defined, show error messages and crash signals.
 .Pp
-RZ_NOPLUGINS: do not load shared plugins (speedup loading)\n"
+`RZ_NOPLUGINS`: Do not load shared plugins (speeds up loading).
 
 
 .Sh EXAMPLES
 .Pp
-Assemble opcode:
+Assemble an opcode:
 .Pp
 .Nm rz-asm Fl a Cm x86 Fl b Cm 32 Ar 'mov eax, 33'
 .Pp
-Disassemble opcode:
+Disassemble an opcode:
 .Pp
 .Nm rz-asm Fl d Cm 90
 .Sh SEE ALSO

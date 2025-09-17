@@ -1,13 +1,14 @@
 Release notes
 ===============
 
-All releases happen from the `stable` branch, while the `dev` branch is used for
-continuous development. Release artifacts and testing are done by GitHub
-Actions.
+All releases are made from the `stable` branch, while the `dev` branch is
+used for continuous development. Release artifacts and testing are handled by
+GitHub Actions.
 
 # Major/Minor release
-Handled by making the `stable` branch content the same as the one on `dev`. It
-could (and usually does) break API/ABI compatibility with previous versions.
+Handled by making the `stable` branch content the same as the content on
+`dev`. It could (and usually does) break API/ABI compatibility with
+previous versions.
 
     git checkout dev
     git checkout -b stable-merge
@@ -19,7 +20,7 @@ could (and usually does) break API/ABI compatibility with previous versions.
     git branch -D stable-merge
 
 # Patch release
-Patches needs to first land in `dev` branch and only then they can be
+Patches need to first land in the `dev` branch, and only then can they be
 cherry-picked to `stable`.
 
     git cherry-pick <commit-in-dev>
@@ -28,10 +29,10 @@ This release is used for smaller patches that do not break the API/ABI.
 
 # Submit PR
 Submit a new PR of your `stable` branch against `origin/stable`. If you have
-push access to `origin`, you should create another branch with a different name
-and submit anyway a PR for others to review.
+push access to `origin`, you should create another branch with a different
+name and submit a PR anyway for others to review.
 
 # Prepare release notes
-Write useful release notes for the new release. They should not be too detailed
-but not even too high level. Finding the right balanace is hard. When done,
-attach them to the draft release in the GitHub UI.
+Write useful release notes for the new release. They should not be too
+detailed, but not too high-level either. Finding the right balance is
+hard. When done, attach them to the draft release in the GitHub UI.
