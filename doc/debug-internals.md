@@ -1,65 +1,65 @@
 # Rizin Debugger Internals
 
-The debugger is designed using a multi-tiered plug-in architecture that allows
-overriding functionality for architecture or platform-specific reasons.
+The debugger is designed with a multi-tiered plugin architecture that allows
+overriding functionality for architecture- or platform-specific reasons.
 
-The bulk of the debugger functionality within Rizin core is split between the
-"io", "reg", "bp", and "debug". More information on the specific files within
-the tree follows.
+The bulk of the debugger functionality within the Rizin core is split between
+the `io`, `reg`, `bp`, and `debug` modules. More information on the specific
+files within the tree follows.
 
 
 ## librz/include/r_debug.h
 
 This is the main header file for the debugger. It defines all the relevant
-structures and top-level functions, APIs, etc. The debugger plug-in API is also
+structures, top-level functions, APIs, etc. The debugger plugin API is also
 defined in here.
 
 
 ## librz/io/p/io_debug.c
 
-In order to interface with Rizin IO, a plug-in is provided. This handles, for
+In order to interface with Rizin IO, a plugin is provided. This handles, for
 example, spawning processes under a debugger.
 
 
 ## librz/reg
 
-The "reg" module provides functionality for reading and writing registers as
+The `reg` module provides functionality for reading and writing registers, as
 well as setting up profiles. (??profiles??)
 
 The functionality lives in the following files:
 (?? why so many files? can this be simplified??)
 
     librz/reg/arena.c        // ?? used by analysis and debugger
-    librz/reg/cond.c         // condition registers
-    librz/reg/double.c       // support for double-precision floating point numbers
+    librz/reg/cond.c         // Conditional registers
+    librz/reg/double.c       // Support for double-precision floating-point numbers
     librz/reg/profile.c      // ?? used by analysis and debugger
     librz/reg/reg.c          // top-level register specific code (all of rizin)
-    librz/reg/value.c        // dealing with register values
-    librz/reg/t/p.c          // test code for printing general-purpose registers
+    librz/reg/value.c        // Dealing with register values
+    librz/reg/t/p.c          // Test code for printing general-purpose registers
     librz/reg/t/regdiff.c    // ?? test code for?
-    librz/reg/t/test.c       // test code for register handling
+    librz/reg/t/test.c       // Test code for register handling
 
 
 ## librz/bp
 
-The "bp" subsystem of Rizin implements all the necessary details for dealing
+The `bp` subsystem of Rizin implements all the necessary details for dealing
 with breakpoints on any given architecture. It handles managing the list of
 breakpoints and more.
 
 Rizin supports a multitude of different types of breakpoints.
 (`??` is there a list? sw, hw, and trace? anything else??)
 
-    librz/bp/bp.c            // main breakpoint management code
-    librz/bp/io.c            // setting and resetting(??) breakpoints
-    librz/bp/parser.h        // header for breakpoint parser (??)
-    librz/bp/parser.c        // code for breakpoint parser (??)
-    librz/bp/plugin.c        // breakpoint plugin management
+    librz/bp/bp.c            // Main breakpoint management code
+    librz/bp/io.c            // Setting and resetting(??) breakpoints
+    librz/bp/parser.h        // Header for breakpoint parser (??)
+    librz/bp/parser.c        // Code for breakpoint parser (??)
+    librz/bp/plugin.c        // Breakpoint plugin management
     librz/bp/traptrace.c     // traptrace (??)
-    librz/bp/watch.c         // watch points (mostly not implemented)
+    librz/bp/watch.c         // Watchpoints (mostly not implemented)
 
-For architecture specific-handling, "bp" delegates various functionality to
+For architecture-specific handling, `bp` delegates various functionality to
 plugins. The interface for these plugins is much simpler than other plugins
-used in the Rizin debugger -- they only define which byte sequences represent
+used in the Rizin debugger; they only define which byte sequences represent
 valid breakpoints for a given architecture.
 
     librz/bp/p/bp_arm.c      // ARM64, ARM, Thumb, Thumb-2 (big/little endians)
@@ -74,40 +74,40 @@ valid breakpoints for a given architecture.
 
 The main top-level debugger functionality lives here. It aims to abstract away
 the common code flow and integration into Rizin while delegating more nuanced
-system interactions to plug-ins.
+system interactions to plugins.
 
     librz/debug/arg.c        // used by the analysis engine (??)
-    librz/debug/desc.c       // code for handling file descriptors inside an inferior
-    librz/debug/esil.c       // ESIL related debugging code (??)
-    librz/debug/map.c        // top-level API for dealing with memory maps
-    librz/debug/pid.c        // top-level API for dealing with processes
-    librz/debug/plugin.c     // top-level debugger plugin API handling
-    librz/debug/reg.c        // top-level code for register r/w and display
-    librz/debug/signal.c     // top-level functions for signals
-    librz/debug/snap.c       // code for saving, restoring, showing memory snapshots
-    librz/debug/trace.c      // top-level tracing API (counting insn hits, etc)
-    librz/debug/t/main.c     // test code for the debugger API
+    librz/debug/desc.c       // Code for handling file descriptors inside an inferior
+    librz/debug/esil.c       // ESIL-related debugging code (??)
+    librz/debug/map.c        // Top-level API for dealing with memory maps
+    librz/debug/pid.c        // Top-level API for dealing with processes
+    librz/debug/plugin.c     // Top-level debugger plugin API handling
+    librz/debug/reg.c        // Top-level code for register R/W and display
+    librz/debug/signal.c     // Top-level functions for signals
+    librz/debug/snap.c       // Code for saving, restoring, and showing memory snapshots
+    librz/debug/trace.c      // Top-level tracing API (counting instruction hits, etc.)
+    librz/debug/t/main.c     // Test code for the debugger API
 
 ## librz/core/cmd_debug.c
 
-Most of the time a debugger is used by a human to try to understand subtle
+Most of the time, a debugger is used by a human to try to understand subtle
 problems with software and/or hardware. That task would be very difficult
 without a user interface of some kind. The CLI commands exposed to Rizin are
-implemented in here. To get more information about this interface, consult the
-user manual or try "d?" to get a crash course.
+implemented here. To get more information about this interface, consult the
+user manual or try `d?` to get a crash course.
 
 
 ## Debugger Plug-Ins
 
-As mentioned before, the platform specific debugger functionality is delegated
-to back-end plugins that implement the necessary interactions, protocols, or
-otherwise to get the job done. These plug-ins implement the rizin debugger
-plug-in API defined in r_debug.h.
+As mentioned before, the platform-specific debugger functionality is
+delegated to back-end plugins that implement the necessary interactions,
+protocols, or otherwise to get the job done. These plugins implement the
+Rizin debugger plugin API defined in `r_debug.h`.
 
 
 ### librz/debug/p/debug_bf.c
 
-A debugger plug-in capable of debugging brainfuck code!
+A debugger plugin capable of debugging Brainfuck code!
 
     librz/debug/p/bfvm.c     // Brainfuck VM implementation
     librz/debug/p/bfvm.h
@@ -115,27 +115,27 @@ A debugger plug-in capable of debugging brainfuck code!
 
 ### librz/debug/p/debug_bochs.c
 
-A debugger plug-in that utilizes bochs emulator to control execution.
+A debugger plugin that utilizes the Bochs emulator to control execution.
 
 ### librz/debug/p/debug_esil.c
 
-This debugger plug-in enables debugging and tracing Rizin own intermediate
+This debugger plugin enables debugging and tracing Rizin's own intermediate
 language, Evaluable Strings Intermediate Language (ESIL).
 
 ### librz/debug/p/debug_gdb.c
 
-A Rizin debugger plug-in that uses a remote GDB server/stub as its backend.  The
-protocol parsing itself is located at subprojects/rzgdb. And corresponding IO
-plugin is located in librz/io/p/io_gdb.c
+A Rizin debugger plugin that uses a remote GDB server/stub as its back end.
+The protocol parsing itself is located at `subprojects/rzgdb`. The
+corresponding IO plugin is located in `librz/io/p/io_gdb.c`.
 
 ### librz/debug/p/debug_native.c
 
-The "native" debugger plug-in is a bit of a doozy. It implements functionality
-for debugging on the most common platforms available: Windows, OSX, Linux, and
-BSD. Much of the underlying debug API between these platforms are similar and
-thus much of the code within this plug-in is shared. The parts that are not
-shared are implemented by platform-specific functions that are provided in the
-following files:
+The "native" debugger plugin is a bit of a doozy. It implements
+functionality for debugging on the most common platforms available: Windows,
+macOS, Linux, and BSD. Much of the underlying debug API between these
+platforms is similar, and thus much of the code within this plugin is shared.
+The parts that are not shared are implemented by platform-specific functions
+that are provided in the following files:
 
     // architecture-specific debugger code
     librz/debug/p/native/arm.c                       // unused?
@@ -158,7 +158,7 @@ following files:
     
     // platform-specific debugger code on Linux
     librz/debug/p/native/linux/linux_debug.c         // main linux-specific debugging code
-    librz/debug/p/native/linux/linux_debug.h         // including cute penguin ascii art
+    librz/debug/p/native/linux/linux_debug.h         // Including cute penguin ASCII art
     
     // architecture-specific register handling on Linux (?? what is this format??)
     librz/debug/p/native/linux/reg/linux-arm.h
@@ -173,15 +173,15 @@ following files:
     librz/debug/p/native/w32.c                       // !! not used by anything else
     librz/debug/p/native/maps/windows.c              // platform-specific memory map handling
     librz/debug/p/native/windows/windows_debug.c     // main code for win32 debugger plugin
-    librz/debug/p/native/windows/windows_debug.h     // including cute windows ascii art
+    librz/debug/p/native/windows/windows_debug.h     // Including cute Windows ASCII art
     
     // platform-specific debugger code on XNU (OSX/iOS/etc)
     librz/debug/p/native/darwin.c                    // !! not used by anything else
     librz/debug/p/native/maps/darwin.c               // platform-specific memory map handling
     librz/debug/p/native/xnu/xnu_debug.c             // main XNU-specific debugging code
-    librz/debug/p/native/xnu/xnu_debug.h             // including cute apple ascii art
-    librz/debug/p/native/xnu/trap_arm.c              // ARM family hardware bps (??)
-    librz/debug/p/native/xnu/trap_x86.c              // x86 family hardware bps (??)
+    librz/debug/p/native/xnu/xnu_debug.h             // Including cute Apple ASCII art
+    librz/debug/p/native/xnu/trap_arm.c              // ARM family hardware BPs (??)
+    librz/debug/p/native/xnu/trap_x86.c              // x86 family hardware BPs (??)
     librz/debug/p/native/xnu/xnu_excthreads.c        // additional XNU thread handling
     librz/debug/p/native/xnu/xnu_threads.c           // XNU thread and register handling
     librz/debug/p/native/xnu/xnu_threads.h
@@ -200,8 +200,8 @@ following files:
 
 ### librz/debug/p/debug_qnx.c
 
-A debugger plug-in that enables debugging code natively on QNX systems. Corresponding
-IO plugin is located in librz/io/p/io_qnx.c
+A debugger plugin that enables debugging code natively on QNX systems. The
+corresponding IO plugin is located in `librz/io/p/io_qnx.c`.
 See doc/qnx
 
 ### librz/debug/p/debug_rap.c
@@ -210,9 +210,10 @@ See doc/rap
 
 ### librz/debug/p/debug_winkd.c
 
-A debugger plugin that enables debugging code remotely via WinDbg protocol.
-WinDbg protocol parser is located in subprojects/rzwinkd. Corresponding IO
-plugin located in librz/io/p/io_winkd.c See doc/winkd.
+A debugger plugin that enables debugging code remotely via the WinDbg
+protocol. The WinDbg protocol parser is located in `subprojects/rzwinkd`.
+The corresponding IO plugin is located in `librz/io/p/io_winkd.c`. See
+doc/winkd.
 
 ## Conclusion
 
